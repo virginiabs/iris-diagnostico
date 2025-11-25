@@ -1,10 +1,12 @@
 "use client";
 
 import { AnalysisResult } from '@/lib/types';
-import { AlertCircle, CheckCircle, AlertTriangle, Eye, TrendingUp } from 'lucide-react';
+import { AlertCircle, CheckCircle, AlertTriangle, Eye, TrendingUp, Crown, FileText, Sparkles } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 interface ResultsDisplayProps {
   result: AnalysisResult;
@@ -180,6 +182,80 @@ export default function ResultsDisplay({ result }: ResultsDisplayProps) {
           </p>
         </Card>
       )}
+
+      {/* CTA Premium - Relatório Completo */}
+      <Card className="p-8 bg-gradient-to-br from-[#98D8C8]/20 via-[#F4C430]/10 to-[#98D8C8]/20 border-2 border-[#F4C430] relative overflow-hidden">
+        {/* Decorative Elements */}
+        <div className="absolute top-0 right-0 w-32 h-32 bg-[#F4C430]/20 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 w-32 h-32 bg-[#98D8C8]/20 rounded-full blur-3xl"></div>
+        
+        <div className="relative z-10">
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <Crown className="w-8 h-8 text-[#F4C430]" />
+            <Badge className="bg-gradient-to-r from-[#98D8C8] to-[#F4C430] text-white border-0">
+              VERSÃO PREMIUM
+            </Badge>
+          </div>
+
+          <h3 className="text-2xl sm:text-3xl font-bold text-center text-gray-800 mb-3">
+            Desbloqueie o Relatório Completo
+          </h3>
+          
+          <p className="text-center text-gray-700 mb-6 max-w-2xl mx-auto">
+            Esta é uma prévia da análise. Assine a versão paga e receba relatórios detalhados com:
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 max-w-3xl mx-auto">
+            <div className="flex items-start gap-3 bg-white/60 backdrop-blur-sm rounded-lg p-4">
+              <Sparkles className="w-5 h-5 text-[#F4C430] flex-shrink-0 mt-0.5" />
+              <div>
+                <h4 className="font-semibold text-gray-800 text-sm mb-1">Análises Ilimitadas</h4>
+                <p className="text-xs text-gray-600">Faça quantas análises quiser sem restrições</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white/60 backdrop-blur-sm rounded-lg p-4">
+              <FileText className="w-5 h-5 text-[#98D8C8] flex-shrink-0 mt-0.5" />
+              <div>
+                <h4 className="font-semibold text-gray-800 text-sm mb-1">Relatórios em PDF</h4>
+                <p className="text-xs text-gray-600">Baixe relatórios completos para compartilhar</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white/60 backdrop-blur-sm rounded-lg p-4">
+              <TrendingUp className="w-5 h-5 text-[#F4C430] flex-shrink-0 mt-0.5" />
+              <div>
+                <h4 className="font-semibold text-gray-800 text-sm mb-1">Histórico Completo</h4>
+                <p className="text-xs text-gray-600">Acompanhe a evolução da sua saúde</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white/60 backdrop-blur-sm rounded-lg p-4">
+              <Eye className="w-5 h-5 text-[#98D8C8] flex-shrink-0 mt-0.5" />
+              <div>
+                <h4 className="font-semibold text-gray-800 text-sm mb-1">Análise Avançada</h4>
+                <p className="text-xs text-gray-600">Detecção de mais de 50 condições</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <Link href="/pricing">
+              <Button 
+                size="lg"
+                className="bg-gradient-to-r from-[#98D8C8] to-[#F4C430] hover:opacity-90 text-white text-lg px-8 py-6 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105"
+              >
+                <Crown className="w-5 h-5 mr-2" />
+                Assinar Versão Paga e Receber Relatório Completo
+              </Button>
+            </Link>
+            
+            <p className="text-sm text-gray-600 mt-4">
+              🎉 <strong>Oferta Especial:</strong> 7 dias grátis + planos a partir de R$ 97/mês
+            </p>
+          </div>
+        </div>
+      </Card>
 
       {/* Aviso Legal */}
       <Card className="p-4 bg-yellow-50 border-2 border-yellow-200">
